@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Options Trading Course 📈 | Telugu & English</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2744;
+  --blue: #1a4a8a;
+  --accent: #f5a623;
+  --green: #22c55e;
+  --red: #ef4444;
+  --purple: #7c3aed;
+  --teal: #0891b2;
+  --bg: #f0f4f8;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; }
+
+/* SIDEBAR */
+#sidebar {
+  width: 280px; min-width: 280px; background: var(--navy);
+  display: flex; flex-direction: column; overflow-y: auto;
+  transition: transform 0.3s; z-index: 100;
+}
+#sidebar.closed { transform: translateX(-280px); position: fixed; height: 100%; }
+.sidebar-logo {
+  padding: 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  display: flex; align-items: center; gap: 10px;
+}
+.sidebar-logo .logo-icon { font-size: 28px; }
+.sidebar-logo h2 { color: white; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.sidebar-logo p { color: rgba(255,255,255,0.5); font-size: 11px; }
+.sidebar-nav { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; gap: 8px; }
+.nav-pill {
+  flex: 1; padding: 8px 6px; border-radius: 8px; border: none;
+  cursor: pointer; font-size: 12px; font-weight: 600; text-align: center;
+  background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8);
+  transition: all 0.2s;
+}
+.nav-pill:hover, .nav-pill.active { background: var(--accent); color: var(--navy); }
+.sidebar-content { padding: 12px; flex: 1; }
+.sidebar-label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+.phase-block { margin-bottom: 6px; }
+.phase-btn {
+  width: 100%; display: flex; align-items: center; gap: 8px;
+  padding: 9px 10px; border-radius: 8px; border: none;
+  background: rgba(255,255,255,0.05); color: white;
+  cursor: pointer; text-align: left; transition: all 0.2s;
+}
+.phase-btn:hover { background: rgba(255,255,255,0.12); }
+.phase-btn .ph-emoji { font-size: 15px; }
+.phase-btn .ph-info { flex: 1; }
+.phase-btn .ph-title { display: block; font-size: 12px; font-weight: 600; }
+.phase-btn .ph-prog { display: block; font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.phase-btn .ph-arrow { font-size: 10px; color: rgba(255,255,255,0.4); }
+.topic-list { display: none; padding: 4px 0 4px 10px; }
+.topic-list.open { display: block; }
+.topic-btn {
+  width: 100%; display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 6px; border: none;
+  background: none; color: rgba(255,255,255,0.7);
+  cursor: pointer; text-align: left; font-size: 11px;
+  transition: all 0.15s; margin-bottom: 2px;
+}
+.topic-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+.topic-btn.active { background: rgba(245,166,35,0.2); color: var(--accent); }
+.topic-btn.done { color: var(--green); }
+.topic-btn .t-status { font-size: 10px; flex-shrink: 0; }
+.topic-btn .t-name { flex: 1; line-height: 1.3; }
+
+/* MAIN */
+#main { flex: 1; overflow-y: auto; background: var(--bg); }
+#main.sidebar-closed { margin-left: 0; }
+
+/* TOPBAR */
+.topbar {
+  background: white; border-bottom: 1px solid var(--border);
+  padding: 12px 20px; display: flex; align-items: center; gap: 12px;
+  position: sticky; top: 0; z-index: 50;
+}
+.menu-toggle {
+  background: var(--navy); color: white; border: none;
+  padding: 6px 10px; border-radius: 6px; cursor: pointer; font-size: 16px;
+}
+.topbar-title { flex: 1; font-size: 15px; font-weight: 700; color: var(--navy); }
+.topbar-prog { text-align: right; }
+.prog-text { font-size: 11px; color: var(--muted); }
+.prog-bar { width: 120px; height: 5px; background: var(--border); border-radius: 3px; margin-top: 3px; }
+.prog-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.5s; }
+
+/* PAGES */
+.page { display: none; padding: 24px; max-width: 900px; margin: 0 auto; }
+.page.active { display: block; }
+
+/* DASHBOARD */
+.hero-card {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  border-radius: 16px; padding: 28px; margin-bottom: 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  color: white;
+}
+.hero-card h1 { font-family: 'DM Serif Display', serif; font-size: 26px; margin-bottom: 6px; }
+.hero-card p { opacity: 0.8; font-size: 14px; }
+.hero-circle { position: relative; width: 80px; height: 80px; }
+.hero-circle svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.hero-circle .circle-bg { fill: none; stroke: rgba(255,255,255,0.2); stroke-width: 8; }
+.hero-circle .circle-fill { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; transition: stroke-dasharray 0.5s; }
+.hero-circle .circle-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
+.hero-circle .circle-text span { display: block; font-size: 16px; font-weight: 700; }
+.hero-circle .circle-text small { font-size: 10px; opacity: 0.7; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.stat-box { background: white; border-radius: 12px; padding: 16px; text-align: center; border: 1px solid var(--border); }
+.stat-box .s-icon { font-size: 22px; margin-bottom: 6px; }
+.stat-box .s-num { font-size: 26px; font-weight: 700; color: var(--navy); }
+.stat-box .s-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.continue-box {
+  background: white; border-radius: 12px; padding: 18px;
+  border-left: 4px solid var(--accent); margin-bottom: 20px;
+  border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.continue-box h3 { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.continue-box h4 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+.continue-box p { font-size: 13px; color: var(--muted); }
+.btn-continue {
+  padding: 10px 20px; background: var(--navy); color: white;
+  border: none; border-radius: 8px; cursor: pointer; font-weight: 700;
+  font-size: 13px; white-space: nowrap; transition: all 0.2s;
+}
+.btn-continue:hover { background: var(--blue); }
+
+.section-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+.phases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.phase-card {
+  background: white; border-radius: 12px; padding: 16px;
+  border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+}
+.phase-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.phase-card .pc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.phase-card .pc-emoji { font-size: 26px; }
+.phase-card .pc-name { font-size: 13px; font-weight: 700; }
+.phase-card .pc-sub { font-size: 11px; color: var(--muted); }
+.phase-card .pc-bar { height: 5px; background: var(--border); border-radius: 3px; margin-bottom: 6px; }
+.phase-card .pc-fill { height: 100%; border-radius: 3px; transition: width 0.5s; }
+.phase-card .pc-stats { font-size: 11px; color: var(--muted); }
+
+/* TOPIC VIEW */
+.topic-header {
+  border-radius: 12px; padding: 24px; margin-bottom: 16px; color: white;
+}
+.topic-header .th-phase { font-size: 12px; opacity: 0.8; margin-bottom: 6px; }
+.topic-header h1 { font-family: 'DM Serif Display', serif; font-size: 22px; margin-bottom: 6px; }
+.topic-header p { opacity: 0.85; font-size: 14px; }
+.topic-header .th-badges { display: flex; gap: 8px; margin-top: 10px; }
+.badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.2); }
+.badge.green { background: rgba(34,197,94,0.3); }
+
+.tab-row { display: flex; background: white; border-radius: 10px; margin-bottom: 16px; overflow: hidden; border: 1px solid var(--border); }
+.tab-btn { flex: 1; padding: 12px; border: none; background: none; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); transition: all 0.2s; }
+.tab-btn.active { background: var(--navy); color: white; }
+
+/* CONTENT */
+.content-area { background: white; border-radius: 12px; padding: 24px; border: 1px solid var(--border); margin-bottom: 16px; line-height: 1.8; }
+.content-area h2 { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--navy); margin: 20px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--bg); }
+.content-area h2:first-child { margin-top: 0; }
+.content-area h3 { font-size: 15px; color: var(--blue); margin: 14px 0 6px; }
+.content-area p { font-size: 14px; color: #334155; margin: 6px 0; }
+.content-area ul { list-style: none; margin: 6px 0; }
+.content-area ul li { padding: 4px 0 4px 20px; position: relative; font-size: 14px; }
+.content-area ul li::before { content: "▶"; position: absolute; left: 0; color: var(--teal); font-size: 9px; top: 8px; }
+.callout { padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 13px; border-left: 4px solid; }
+.callout.tip { background: #f0fdf4; border-color: var(--green); }
+.callout.warn { background: #fefce8; border-color: var(--accent); }
+.callout.info { background: #eff6ff; border-color: var(--teal); }
+.callout.danger { background: #fef2f2; border-color: var(--red); }
+pre { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; margin: 12px 0; overflow-x: auto; font-size: 13px; line-height: 1.6; font-family: 'Cascadia Code', monospace; }
+code { background: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; border-radius: 8px; overflow: hidden; }
+th { background: var(--navy); color: white; padding: 10px 12px; text-align: left; }
+td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+tr:nth-child(even) td { background: #f8fafc; }
+tr:hover td { background: #eff6ff; }
+
+.key-points { background: #f8fafc; border-radius: 10px; padding: 16px; margin: 16px 0; border: 1px solid var(--border); }
+.key-points h3 { font-size: 14px; color: var(--navy); margin-bottom: 10px; }
+.key-points ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; }
+.key-points ul li { font-size: 13px; }
+.key-points ul li::before { color: var(--accent); }
+
+.action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.btn { padding: 10px 18px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px; transition: all 0.2s; }
+.btn-primary { background: var(--navy); color: white; }
+.btn-primary:hover { background: var(--blue); }
+.btn-success { background: var(--green); color: white; }
+.btn-orange { background: var(--accent); color: var(--navy); }
+.btn-outline { background: white; color: var(--navy); border: 2px solid var(--navy); }
+
+/* QUIZ */
+.quiz-wrap { background: white; border-radius: 12px; padding: 24px; border: 1px solid var(--border); }
+.quiz-wrap h2 { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--navy); margin-bottom: 6px; }
+.quiz-wrap .q-intro { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.q-progress { display: flex; gap: 6px; margin-bottom: 20px; }
+.q-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); transition: all 0.2s; }
+.q-dot.active { background: var(--navy); }
+.q-dot.done { background: var(--green); }
+.q-num { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+.q-text { font-size: 16px; font-weight: 700; margin-bottom: 18px; line-height: 1.5; color: var(--navy); }
+.q-options { display: flex; flex-direction: column; gap: 10px; }
+.q-opt {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border: 2px solid var(--border); border-radius: 10px;
+  cursor: pointer; font-size: 14px; text-align: left; background: white;
+  transition: all 0.2s; width: 100%;
+}
+.q-opt:hover { border-color: var(--navy); background: #f8fafc; }
+.q-opt.selected { border-color: var(--navy); background: #eff6ff; }
+.q-opt.correct { border-color: var(--green); background: #f0fdf4; }
+.q-opt.wrong { border-color: var(--red); background: #fef2f2; }
+.opt-letter { width: 26px; height: 26px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.q-opt.selected .opt-letter { background: var(--navy); color: white; }
+.q-nav { display: flex; justify-content: space-between; margin-top: 20px; }
+.q-nav-btn { padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 700; transition: all 0.2s; }
+.q-nav-prev { background: white; border: 2px solid var(--border); color: var(--muted); }
+.q-nav-next { background: var(--navy); border: 2px solid var(--navy); color: white; }
+.q-nav-next:disabled { opacity: 0.4; cursor: not-allowed; }
+.q-nav-submit { background: var(--green); border: 2px solid var(--green); color: white; }
+
+.result-box { text-align: center; padding: 24px; border-radius: 12px; margin-bottom: 20px; }
+.result-box.perfect { background: #f0fdf4; border: 2px solid var(--green); }
+.result-box.good { background: #eff6ff; border: 2px solid var(--teal); }
+.result-box.retry { background: #fefce8; border: 2px solid var(--accent); }
+.result-score { font-size: 48px; font-weight: 700; color: var(--navy); }
+.result-emoji { font-size: 36px; margin-bottom: 8px; }
+.result-msg { font-size: 15px; color: var(--muted); }
+.result-items { margin-bottom: 16px; }
+.result-item { padding: 14px; border-radius: 10px; margin-bottom: 10px; text-align: left; }
+.result-item.correct { background: #f0fdf4; border-left: 4px solid var(--green); }
+.result-item.wrong { background: #fef2f2; border-left: 4px solid var(--red); }
+.result-item .ri-q { display: flex; gap: 8px; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.result-item .ri-ans { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.result-item .ri-correct { font-size: 13px; color: var(--green); font-weight: 600; }
+.result-item .ri-exp { font-size: 13px; color: var(--blue); background: white; padding: 8px 10px; border-radius: 6px; margin-top: 6px; }
+
+/* CALCULATORS */
+.calc-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.calc-tab { padding: 10px 18px; border-radius: 8px; border: 2px solid var(--border); background: white; cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.2s; }
+.calc-tab.active { background: var(--navy); color: white; border-color: var(--navy); }
+.calc-card { background: white; border-radius: 12px; padding: 24px; border: 1px solid var(--border); }
+.calc-card h3 { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--navy); margin-bottom: 4px; }
+.calc-card .calc-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.inputs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.inp-group { display: flex; flex-direction: column; gap: 4px; }
+.inp-group label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.inp-group input, .inp-group select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: 'DM Sans', sans-serif; transition: border-color 0.2s; }
+.inp-group input:focus, .inp-group select:focus { outline: none; border-color: var(--navy); }
+.result-grid { background: #f8fafc; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.result-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.result-row:last-child { border-bottom: none; }
+.result-row.big strong { font-size: 20px; }
+.profit-num { color: var(--green); font-weight: 700; }
+.loss-num { color: var(--red); font-weight: 700; }
+
+/* Toggle */
+.toggle-row { display: flex; gap: 8px; margin-bottom: 16px; }
+.toggle-btn { flex: 1; padding: 10px; border-radius: 8px; border: 2px solid var(--border); background: white; cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.2s; }
+.toggle-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  #sidebar { position: fixed; height: 100%; }
+  #sidebar.closed { transform: translateX(-280px); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-card { flex-direction: column; gap: 16px; }
+  .page { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">📈</span>
+    <div>
+      <h2>Options Trading Course</h2>
+      <p>Telugu & English</p>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <button class="nav-pill active" onclick="showPage('dashboard')">🏠 Home</button>
+    <button class="nav-pill" onclick="showPage('calculators')">🧮 Calc</button>
+  </div>
+  <div class="sidebar-content">
+    <p class="sidebar-label">Course Content</p>
+    <div id="phase-list"></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="topbar">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <span class="topbar-title">📈 Options Trading Course</span>
+    <div class="topbar-prog">
+      <div class="prog-text" id="prog-text">0% Complete</div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="hero-card">
+      <div>
+        <h1>Options Trading నేర్చుకోండి! 🎯</h1>
+        <p>Telugu + English లో — Beginner నుండి Pro వరకు</p>
+      </div>
+      <div style="text-align:center">
+        <div class="hero-circle">
+          <svg viewBox="0 0 100 100">
+            <circle class="circle-bg" cx="50" cy="50" r="42"/>
+            <circle class="circle-fill" id="hero-circle" cx="50" cy="50" r="42" stroke-dasharray="0 264"/>
+          </svg>
+          <div class="circle-text"><span id="hero-pct">0%</span><small>Done</small></div>
+        </div>
+        <div style="color:rgba(255,255,255,0.7);font-size:12px;margin-top:6px" id="hero-count">0/0 Topics</div>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="s-icon">📚</div><div class="s-num" id="stat-done">0</div><div class="s-label">Completed</div></div>
+      <div class="stat-box"><div class="s-icon">❓</div><div class="s-num" id="stat-quiz">0</div><div class="s-label">Quizzes Done</div></div>
+      <div class="stat-box"><div class="s-icon">⭐</div><div class="s-num" id="stat-perfect">0</div><div class="s-label">Perfect Scores</div></div>
+      <div class="stat-box"><div class="s-icon">🎯</div><div class="s-num" id="stat-remain">0</div><div class="s-label">Remaining</div></div>
+    </div>
+    <div class="continue-box" id="continue-box">
+      <div>
+        <h3>📍 Continue Learning</h3>
+        <h4 id="continue-title">Loading...</h4>
+        <p id="continue-sub"></p>
+      </div>
+      <button class="btn-continue" id="continue-btn">Continue →</button>
+    </div>
+    <p class="section-title">📋 All Phases</p>
+    <div class="phases-grid" id="phases-grid"></div>
+  </div>
+
+  <!-- TOPIC -->
+  <div class="page" id="page-topic">
+    <div class="topic-header" id="topic-header">
+      <div class="th-phase" id="topic-phase-label"></div>
+      <h1 id="topic-title"></h1>
+      <p id="topic-telugu"></p>
+      <div class="th-badges" id="topic-badges"></div>
+    </div>
+    <div class="tab-row">
+      <button class="tab-btn active" onclick="switchTab('learn')" id="tab-learn">📖 Learn</button>
+      <button class="tab-btn" onclick="switchTab('quiz')" id="tab-quiz">❓ Quiz</button>
+    </div>
+    <div id="learn-panel"></div>
+    <div id="quiz-panel" style="display:none"></div>
+  </div>
+
+  <!-- CALCULATORS -->
+  <div class="page" id="page-calculators">
+    <div style="margin-bottom:20px">
+      <h2 style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--navy)">🧮 Trading Calculators</h2>
+      <p style="color:var(--muted);font-size:14px">Numbers తో play చేయండి — real feel వస్తుంది!</p>
+    </div>
+    <div class="calc-tabs">
+      <button class="calc-tab active" onclick="showCalc('pnl')">💰 P&L Calculator</button>
+      <button class="calc-tab" onclick="showCalc('delta')">📐 Delta Calculator</button>
+      <button class="calc-tab" onclick="showCalc('spread')">📊 Spread Calculator</button>
+    </div>
+    <div id="calc-area"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// COURSE DATA — All content here
+// ============================================================
+const PHASES = [
+  {
+    id:1, emoji:"📚", title:"Market Fundamentals", telugu:"పునాది అర్థం చేసుకోండి",
+    color:"#0f2744",
+    topics:[
+      {
+        id:"1.1", title:"Cash Market vs Derivatives", telugu:"Stocks కొనడం vs Options Trade చేయడం",
+        content:`
+<h2>Cash Market అంటే ఏంటి?</h2>
+<p>మీరు <strong>Reliance</strong> share కొంటే:</p>
+<ul><li>మీరు ఆ company లో partial owner అవుతారు</li><li>Share price పెరిగితే profit, తగ్గితే loss</li><li>Delivery తీసుకోవచ్చు — share మీకే ఉంటుంది</li></ul>
+<h2>Derivatives Market అంటే ఏంటి?</h2>
+<p>Stock directly కొనకుండా, దాని <strong>price movement మీద bet</strong> చేస్తారు.</p>
+<div class="callout tip">💡 <strong>Real Life Analogy:</strong> మీరు flat కొనాలనుకున్నారు. Full amount లేదు — కానీ ₹1 lakh పెట్టి "token" ఇచ్చారు. 3 months లో full pay చేస్తారు. ఆ token = Option contract!</div>
+<h2>Futures vs Options తేడా</h2>
+<table><tr><th>Feature</th><th>Futures</th><th>Options</th></tr><tr><td>Obligation</td><td>Buy/sell చేయాల్సిందే</td><td>Right మాత్రమే</td></tr><tr><td>Risk</td><td>Unlimited</td><td>Buyers కి limited (premium only)</td></tr><tr><td>Margin</td><td>High</td><td>Low (premium only)</td></tr></table>
+<div class="callout warn">⚠️ Options = Right, not obligation. Market మీకు against వెళ్ళినా, premium కంటే ఎక్కువ lose కాదు (buyers కి)!</div>`,
+        keyPoints:["Options = Right, not obligation","Derivatives = Underlying asset నుండి value","Options buyers risk = Premium only","Options sellers risk = Potentially unlimited"],
+        quiz:[{q:"Options trading లో buyer యొక్క maximum loss ఏంటి?",opts:["Unlimited","Premium paid మాత్రమే","Strike price × lot size","Zero"],ans:1,exp:"Option buyer కి maximum loss = Premium paid మాత్రమే. Market ఎంత opposite వెళ్ళినా premium కంటే ఎక్కువ lose కాదు!"},{q:"Stock కొనడం మరియు Option కొనడం లో main తేడా?",opts:["Stock లో profit ఎక్కువ","Options లో ownership వస్తుంది","Options కి expiry date ఉంటుంది, stocks కి ఉండదు","Stocks లో leverage ఉంటుంది"],ans:2,exp:"Options కి expiry date ఉంటుంది. ఆ date తర్వాత contract worthless అవుతుంది. Stocks forever hold చేయవచ్చు."}]
+      },
+      {
+        id:"1.2", title:"Call (CE) vs Put (PE)", telugu:"Market Direction Based Trading",
+        content:`
+<h2>Call Option (CE) 📈</h2>
+<p><strong>Use when:</strong> Market పెరుగుతుందని expect చేసినప్పుడు</p>
+<p>Call option మీకు <strong>right to BUY</strong> ఇస్తుంది — obligation కాదు.</p>
+<h3>Practical Example:</h3>
+<pre>Nifty ఇప్పుడు: 24,000
+24,200 Call కొన్నారు: ₹150 premium
+Expiry రోజు Nifty: 24,500
+
+Intrinsic value: 24,500 - 24,200 = ₹300
+Profit = ₹300 - ₹150 = ₹150 per unit
+Total (25 lot): ₹3,750 profit! 🎉</pre>
+<hr>
+<h2>Put Option (PE) 📉</h2>
+<p><strong>Use when:</strong> Market తగ్గుతుందని expect చేసినప్పుడు</p>
+<pre>Nifty ఇప్పుడు: 24,000
+23,800 Put కొన్నారు: ₹120 premium
+Expiry రోజు Nifty: 23,400
+
+Intrinsic value: 23,800 - 23,400 = ₹400
+Profit = ₹400 - ₹120 = ₹280 per unit
+Total (25 lot): ₹7,000 profit! 🎉</pre>
+<div class="callout tip">🐂 <strong>Market UP</strong> → <strong>CALL (CE)</strong> కొనండి<br>🐻 <strong>Market DOWN</strong> → <strong>PUT (PE)</strong> కొనండి</div>
+<div class="callout warn">⚠️ Common Mistake: Market తగ్గుతుందని అనిపించినప్పుడు PUT కొనాలి — Call sell చేయడం beginners కి risky!</div>`,
+        keyPoints:["Call = Right to BUY = Market bullish","Put = Right to SELL = Market bearish","Premium = Option కి pay చేసే price","Expiry లో ITM ఉంటేనే profit"],
+        quiz:[{q:"Nifty రేపు crash అవుతుందని confident గా అనిపిస్తే ఏం చేస్తారు?",opts:["Call buy","Put buy","Call sell","Do nothing"],ans:1,exp:"Market down అవుతుందని expect అయినప్పుడు PUT buy చేస్తారు. Put = Right to sell at higher price when market falls."},{q:"24,000 Call కొన్నారు. Expiry రోజు Nifty 23,500 ఉంది. ఏం జరుగుతుంది?",opts:["Profit వస్తుంది","Premium పూర్తిగా పోతుంది (worthless)","Partial refund వస్తుంది","Auto profit"],ans:1,exp:"24,000 Call కి value అవ్వాలంటే Nifty 24,000+ ఉండాలి. 23,500 అంటే OTM — premium పూర్తిగా పోతుంది."}]
+      },
+      {
+        id:"1.3", title:"Key Terminology", telugu:"Trading Platform లో కనపించే Terms",
+        content:`
+<h2>Premium 💰</h2>
+<p>Option కి pay చేసే price/fee. ఇదే మీ maximum loss (buyer గా).</p>
+<pre>Nifty 24,000 CE = ₹200 premium
+Lot size 25 × ₹200 = ₹5,000 total cost = Max loss</pre>
+<h2>Strike Price 🎯</h2>
+<p>Contract యొక్క pre-decided price. Market price దగ్గర multiple strike prices ఉంటాయి.</p>
+<h2>Expiry Date 📅</h2>
+<table><tr><th>Index</th><th>Weekly Expiry</th><th>Monthly</th></tr><tr><td>Nifty</td><td>Every Thursday</td><td>Last Thursday</td></tr><tr><td>Bank Nifty</td><td>Every Wednesday</td><td>Last Wednesday</td></tr><tr><td>Stocks</td><td>No weekly</td><td>Last Thursday</td></tr></table>
+<h2>Lot Size 📦</h2>
+<table><tr><th>Index</th><th>Lot Size</th><th>₹100 premium cost</th></tr><tr><td>Nifty</td><td>25</td><td>₹2,500</td></tr><tr><td>Bank Nifty</td><td>15</td><td>₹1,500</td></tr><tr><td>Sensex</td><td>10</td><td>₹1,000</td></tr></table>
+<h2>Open Interest (OI) 👁️</h2>
+<p>Market లో total unclosed contracts. Big players behavior చూపిస్తుంది.</p>
+<div class="callout info">📌 High OI at a strike = Strong Support/Resistance level!</div>`,
+        keyPoints:["Premium = Total cost = Maximum loss for buyer","Strike Price = Pre-decided contract price","Weekly expiry = Thursday (Nifty), Wednesday (BN)","OI = Smart money positions indicator"],
+        quiz:[{q:"Nifty lot size 25. Premium ₹300. ఒక lot కొనడానికి total cost ఎంత?",opts:["₹300","₹3,000","₹7,500","₹750"],ans:2,exp:"Total cost = Premium × Lot Size = ₹300 × 25 = ₹7,500. ఇదే buyer కి maximum loss కూడా."},{q:"Weekly expiry అంటే Nifty కి ఏ రోజు?",opts:["Monday","Wednesday","Thursday","Friday"],ans:2,exp:"Nifty weekly expiry Every Thursday. Bank Nifty కి Wednesday."}]
+      },
+      {
+        id:"1.4", title:"Moneyness: ITM, ATM, OTM", telugu:"Option Profitable గా ఉందా లేదా అని తెలుసుకోవడం",
+        content:`
+<h2>Nifty = 24,000 అనుకోండి:</h2>
+<table><tr><th>Moneyness</th><th>Call (CE)</th><th>Put (PE)</th><th>Premium</th></tr><tr><td>Deep ITM</td><td>Strike &lt; 23,500</td><td>Strike &gt; 24,500</td><td>చాలా ఎక్కువ</td></tr><tr><td>ITM</td><td>Strike &lt; 24,000</td><td>Strike &gt; 24,000</td><td>ఎక్కువ</td></tr><tr><td>ATM ⭐</td><td>Strike = 24,000</td><td>Strike = 24,000</td><td>Medium</td></tr><tr><td>OTM</td><td>Strike &gt; 24,000</td><td>Strike &lt; 24,000</td><td>తక్కువ</td></tr><tr><td>Deep OTM</td><td>Strike &gt; 24,500</td><td>Strike &lt; 23,500</td><td>చాలా తక్కువ</td></tr></table>
+<h2>Premium Breakdown:</h2>
+<pre>Premium = Intrinsic Value + Time Value
+
+ITM 23,500 CE: ₹520 = ₹500 (intrinsic) + ₹20 (time)
+ATM 24,000 CE: ₹200 = ₹0  (intrinsic) + ₹200 (time)
+OTM 24,500 CE: ₹50  = ₹0  (intrinsic) + ₹50  (time)</pre>
+<div class="callout warn">⚠️ Warning: OTM options cheap గా కనిపిస్తాయి — lottery ticket లాంటివి. 90% expire worthless! Beginners ఇక్కడ చాలా money lose చేస్తారు!</div>
+<h2>Break-even Point:</h2>
+<pre>Call Break-even = Strike Price + Premium
+Put Break-even  = Strike Price - Premium
+
+Example: 24,200 CE @ ₹150
+Break-even = 24,200 + 150 = 24,350
+Market 24,350+ వెళ్ళాలి profit రావాలంటే!</pre>`,
+        keyPoints:["ITM = Has intrinsic value already","ATM = Strike ≈ Market price, highest time value","OTM = No intrinsic value, needs big move","Premium = Intrinsic Value + Time Value","Breakeven = Strike ± Premium"],
+        quiz:[{q:"Nifty 24,000. 24,300 CE @ ₹50. Breakeven point?",opts:["24,300","24,350","24,250","24,050"],ans:1,exp:"Call Breakeven = Strike + Premium = 24,300 + 50 = 24,350. Market ఇక్కడికి వెళ్ళాలి profit రావాలంటే!"},{q:"OTM options గురించి correct statement?",opts:["Safe investment","Higher probability of profit","90% expire worthless","Better than ATM always"],ans:2,exp:"OTM options cheap గా కనిపిస్తాయి కానీ 90% expire worthless. Big move రాకపోతే full premium loss!"}]
+      }
+    ]
+  },
+  {
+    id:2, emoji:"⚙️", title:"Option Greeks", telugu:"Premium Engine అర్థం చేసుకోండి",
+    color:"#6C3483",
+    topics:[
+      {
+        id:"2.1", title:"Delta — Directional Sensitivity", telugu:"Market move కి premium ఎంత respond చేస్తుందో",
+        content:`
+<h2>Delta అంటే ఏంటి?</h2>
+<p>Market <strong>1 point</strong> move అయినప్పుడు option premium <strong>ఎంత change</strong> అవుతుందో చెప్పే number.</p>
+<table><tr><th>Option</th><th>Delta</th><th>Meaning</th></tr><tr><td>Deep ITM Call</td><td>0.8–1.0</td><td>Market 100 pts → Premium ~₹80-100 up</td></tr><tr><td>ATM Call ⭐</td><td>~0.5</td><td>Market 100 pts → Premium ~₹50 up</td></tr><tr><td>Deep OTM Call</td><td>0.1–0.2</td><td>Market 100 pts → Premium ~₹10-20 up</td></tr><tr><td>ATM Put</td><td>~-0.5</td><td>Market 100 pts down → Premium ~₹50 up</td></tr></table>
+<h2>Practical Calculation:</h2>
+<pre>Nifty: 24,000 | Buy 24,000 CE | Delta: 0.5 | Premium: ₹200
+
+Nifty moves to 24,200 (+200 points):
+Premium change = 200 × 0.5 = ₹100
+New Premium = ₹200 + ₹100 = ₹300
+
+Profit = (₹300 - ₹200) × 25 lot = ₹2,500 🎉</pre>
+<h2>Delta as Probability:</h2>
+<div class="callout info">📌 Delta 0.5 = 50% chance option expires ITM<br>Delta 0.8 = 80% chance ITM<br>Delta 0.2 = only 20% chance ITM (most expire worthless)</div>
+<div class="callout tip">💡 Scalpers ATM options prefer చేస్తారు — best delta response with moderate cost!</div>`,
+        keyPoints:["Delta = Premium change per 1 point move","ATM Delta ≈ 0.5","Call Delta: positive (0 to 1)","Put Delta: negative (-1 to 0)","Delta = Probability of expiring ITM"],
+        quiz:[{q:"Delta 0.6 ఉన్న option. Market 150 pts up. Premium ఎంత పెరుగుతుంది?",opts:["₹60","₹90","₹150","₹600"],ans:1,exp:"Premium change = Delta × Points = 0.6 × 150 = ₹90 per unit."},{q:"Deep OTM option delta 0.1. Scalping కి suitable?",opts:["అవును, cheap","కాదు — market move కి తక్కువ respond","అవును, safe","Delta matter కాదు"],ans:1,exp:"Delta 0.1 అంటే market 100 pts move అయినా premium ₹10 మాత్రమే. Scalping కి ATM (delta ~0.5) better."}]
+      },
+      {
+        id:"2.2", title:"Theta — Time Decay", telugu:"Option Buyer కి అతిపెద్ద Enemy!",
+        content:`
+<h2>Theta అంటే ఏంటి?</h2>
+<p>ప్రతి రోజు time pass అయినప్పుడు option premium <strong>ఎంత automatically తగ్గుతుందో</strong> చెప్పే number.</p>
+<div class="callout warn">🧊 Ice Cube Analogy: Ice cube table మీద పెట్టారు. Market flat గా ఉన్నా కూడా option premium రోజూ "కరుగుతుంది" — ఇదే Theta Decay!</div>
+<h2>Theta Example:</h2>
+<pre>Monday:   Premium = ₹200, Theta = -₹15/day
+Tuesday:  Premium ≈ ₹185
+Wednesday: Premium ≈ ₹170
+Thursday Expiry: Premium ≈ ₹0–₹10 (if OTM)</pre>
+<h2>Theta Acceleration:</h2>
+<table><tr><th>Days to Expiry</th><th>Theta per day</th></tr><tr><td>30 days</td><td>₹5–₹8</td></tr><tr><td>15 days</td><td>₹10–₹15</td></tr><tr><td>7 days</td><td>₹20–₹30</td></tr><tr><td>1 day</td><td>₹50–₹100+</td></tr></table>
+<h2>Buyer vs Seller:</h2>
+<table><tr><th>Scenario</th><th>Buyer</th><th>Seller</th></tr><tr><td>Market flat</td><td>Loss (theta decay)</td><td>Profit ✅</td></tr><tr><td>Expiry, market ATM</td><td>Premium gone 😢</td><td>Keep all premium ✅</td></tr><tr><td>Market moves strongly</td><td>Profit (if right dir)</td><td>Loss ❌</td></tr></table>
+<div class="callout danger">⚠️ Weekly expiry Tuesday–Thursday = Theta decay fastest! Buyers కి ఈ period చాలా risky!</div>`,
+        keyPoints:["Theta = Daily premium decay","Negative for buyers, positive for sellers","Expiry దగ్గర theta fastest","ATM options highest theta","Time = Enemy for option buyers"],
+        quiz:[{q:"Theta -₹20. 3 రోజులు market flat. Premium ఎంత తగ్గుతుంది?",opts:["₹20","₹40","₹60","₹0"],ans:2,exp:"Theta × Days = ₹20 × 3 = ₹60 decay. Market flat గా ఉన్నా రోజుకు ₹20 automatic loss!"},{q:"Thursday expiry. Tuesday కొన్నారు. Theta risk?",opts:["తక్కువ — 2 days","చాలా High — expiry దగ్గర theta fastest","Zero","Medium"],ans:1,exp:"Expiry దగ్గర theta decay చాలా fast. Tuesday–Thursday = highest theta period!"}]
+      },
+      {
+        id:"2.3", title:"Vega — Volatility Effect", telugu:"Market Bhayam Premium ని ఎలా affect చేస్తుందో",
+        content:`
+<h2>Vega అంటే ఏంటి?</h2>
+<p>Implied Volatility (IV) 1% change అయినప్పుడు premium ఎంత change అవుతుందో.</p>
+<h2>IV Crush — Buyers కి Dangerous!</h2>
+<pre>Before Budget:
+Nifty ATM CE: ₹350 (IV = 25%)
+
+After Budget (market goes UP 200 pts 📈):
+Expected: ₹350 + ₹100 = ₹450
+But IV drops to 15% (IV Crush!)
+Actual: ₹350 + ₹100 - ₹180 = ₹270
+
+Loss even though market went UP! 😱</pre>
+<div class="callout danger">⚠️ IV Crush: Event తర్వాత IV suddenly drops. Right direction వెళ్ళినా loss రావచ్చు!</div>
+<h2>India VIX — Fear Gauge:</h2>
+<table><tr><th>VIX Level</th><th>Market Mood</th><th>Strategy</th></tr><tr><td>&lt; 12</td><td>Very calm</td><td>Buy options (cheap premium)</td></tr><tr><td>12–18</td><td>Normal</td><td>Any strategy</td></tr><tr><td>18–25</td><td>Elevated fear</td><td>Sell options (expensive premium)</td></tr><tr><td>&gt; 25</td><td>High fear/panic</td><td>Sell carefully</td></tr></table>`,
+        keyPoints:["Vega = Premium sensitivity to IV","High IV = Expensive premiums","IV Crush = Sudden drop after events","India VIX = Market fear gauge","Sell premium when VIX > 18"],
+        quiz:[{q:"RBI policy announce అవ్వబోతుంది. Options premium ఎందుకు expensive?",opts:["Delta వల్ల","Theta వల్ల","IV (Vega) high — uncertainty వల్ల","Market పెరుగుతుంది కాబట్టి"],ans:2,exp:"Event ముందు IV high అవుతుంది — market uncertain. Vega వల్ల premium expensive."},{q:"VIX 22 ఉంది. Best strategy?",opts:["Option buying","Option selling (collect expensive premium)","Do nothing","Both equal"],ans:1,exp:"High VIX = High IV = Expensive premiums. Selling లో advantage ఉంటుంది."}]
+      },
+      {
+        id:"2.4", title:"Gamma — Rate of Change of Delta", telugu:"Delta ఎంత వేగంగా మారుతుందో",
+        content:`
+<h2>Gamma అంటే ఏంటి?</h2>
+<p><strong>Delta ఎంత వేగంగా change అవుతుందో</strong> చెప్పే Greek.</p>
+<div class="callout info">📌 Delta = Speed | Gamma = Acceleration</div>
+<h2>Example:</h2>
+<pre>Nifty: 24,000 | ATM CE Delta: 0.5 | Gamma: 0.002
+
+Nifty → 24,100 (+100 pts):
+New Delta = 0.5 + (0.002 × 100) = 0.7
+
+Nifty → 24,200 (another +100):
+New Delta = 0.7 + (0.002 × 100) = 0.9</pre>
+<h2>Expiry Day Gamma — Hero or Zero!</h2>
+<pre>Expiry morning: Nifty 24,000
+ATM 24,000 CE: ₹20 premium | Gamma very HIGH
+
+Nifty jumps to 24,200:
+Premium: ₹20 → ₹250 (10x in minutes!) 🚀
+
+Or Nifty drops to 23,800:
+Premium: ₹20 → ₹2 (worthless!) 💀</pre>
+<div class="callout tip">💡 Scalpers — Expiry day ATM options కి gamma high. Small moves = Big premium swings!</div>
+<table><tr><th>Situation</th><th>Gamma</th></tr><tr><td>ATM options</td><td>Highest ⭐</td></tr><tr><td>Deep ITM/OTM</td><td>Low</td></tr><tr><td>Near expiry + ATM</td><td>Extremely High ⚡</td></tr></table>`,
+        keyPoints:["Gamma = Rate of change of Delta","ATM options have highest gamma","Expiry day gamma is extreme","Benefits buyers when market moves fast","Hurts sellers on unexpected moves"],
+        quiz:[{q:"Expiry రోజు ATM options కి gamma high. Buyers కి?",opts:["Bad","Good — market move అయితే premium fast పెరుగుతుంది","No effect","Only sellers benefit"],ans:1,exp:"High gamma + market move = Fast premium increase. Expiry day ATM buyers fast profits చేయవచ్చు!"},{q:"Gamma highest ఎక్కడ ఉంటుంది?",opts:["Deep ITM","Deep OTM","ATM near expiry","None"],ans:2,exp:"ATM options near expiry లో gamma highest. Expiry day morning ATM options = maximum gamma!"}]
+      }
+    ]
+  },
+  {
+    id:3, emoji:"📊", title:"Technical Analysis", telugu:"Charts చదవడం నేర్చుకోండి",
+    color:"#1A5276",
+    topics:[
+      {
+        id:"3.1", title:"Candlestick Patterns", telugu:"Market Emotions Candles లో చూడండి",
+        content:`
+<h2>Candlestick = Market Emotion Snapshot</h2>
+<p>ఒక candle 4 things చెప్తుంది: <strong>Open, High, Low, Close</strong></p>
+<table><tr><th>Candle</th><th>Meaning</th><th>Signal</th></tr><tr><td>🟢 Green</td><td>Close > Open</td><td>Buy pressure</td></tr><tr><td>🔴 Red</td><td>Close < Open</td><td>Sell pressure</td></tr><tr><td>➖ Doji</td><td>Open ≈ Close</td><td>Indecision</td></tr></table>
+<h2>Bullish Patterns (Buy Signals):</h2>
+<ul><li><strong>🔨 Hammer:</strong> Long lower wick, small body. Downtrend తర్వాత = Strong buy signal</li><li><strong>🕯️ Bullish Engulfing:</strong> Small red తర్వాత bigger green candle — strong reversal</li><li><strong>⭐ Morning Star:</strong> Red → Doji → Green (3 candle pattern)</li><li><strong>Bullish Marubozu:</strong> Full green, no wicks = Strong buying</li></ul>
+<h2>Bearish Patterns (Sell Signals):</h2>
+<ul><li><strong>🌠 Shooting Star:</strong> Long upper wick. Uptrend తర్వాత = Sell signal</li><li><strong>🕯️ Bearish Engulfing:</strong> Small green తర్వాత bigger red — strong reversal</li><li><strong>🌅 Evening Star:</strong> Green → Doji → Red (3 candle pattern)</li></ul>
+<div class="callout tip">💡 Single candle pattern కంటే pattern + context (support/resistance near it) చాలా important!</div>`,
+        keyPoints:["Green = Bullish, Red = Bearish","Hammer at support = Strong buy","Shooting Star at resistance = Sell","Doji = Indecision / potential reversal","Context తో confirm చేయండి"],
+        quiz:[{q:"Downtrend లో support దగ్గర Hammer వచ్చింది. ఏం చేస్తారు?",opts:["Put buy","Call buy consider (bullish reversal)","Nothing","Market sell"],ans:1,exp:"Hammer at support = Classic bullish reversal. Next candle confirm అయితే Call buy consider."},{q:"Uptrend లో Shooting Star వచ్చింది. Signal?",opts:["Bullish continue","Bearish reversal possible","No signal","Buy more"],ans:1,exp:"Shooting Star at uptrend top = Bearish reversal signal. Long upper wick = Bears pushed back!"}]
+      },
+      {
+        id:"3.2", title:"Support & Resistance", telugu:"Market Floor and Ceiling Identify చేయడం",
+        content:`
+<h2>Support = Floor 🏠</h2>
+<p>Market multiple times ఒక price level కి వచ్చి <strong>bounce</strong> అయిన level.</p>
+<h2>Resistance = Ceiling 🔝</h2>
+<p>Market multiple times ఒక price దగ్గర <strong>ఆగి తిరిగి</strong> వెళ్ళిన level.</p>
+<div class="callout info">📌 Rule: More touches = Stronger level!</div>
+<h2>Role Reversal:</h2>
+<pre>Old Resistance (24,500) breaks UP ↑
+→ Same level becomes new SUPPORT!
+
+Old Support (23,500) breaks DOWN ↓
+→ Same level becomes new RESISTANCE!</pre>
+<h2>Key Natural Levels:</h2>
+<ul><li>Previous day High/Low</li><li>Round numbers (24,000 / 24,500 / 25,000)</li><li>Previous week High/Low</li><li>All-time High/Low</li></ul>
+<h2>Options Strategy Connection:</h2>
+<table><tr><th>Situation</th><th>Strategy</th></tr><tr><td>Price at support</td><td>Call buy or Put sell</td></tr><tr><td>Price at resistance</td><td>Put buy or Call sell</td></tr><tr><td>Breakout above resistance</td><td>Strong Call buy 🚀</td></tr><tr><td>Breakdown below support</td><td>Strong Put buy 📉</td></tr></table>`,
+        keyPoints:["Support = Floor, Resistance = Ceiling","More touches = Stronger level","Broken resistance → new support","Round numbers = natural S/R","S/R = Options entry/exit basis"],
+        quiz:[{q:"24,500 resistance 3 times test చేసి break అయింది. 24,500 ఇప్పుడు?",opts:["Still resistance","New support (role reversal)","Irrelevant","New resistance"],ans:1,exp:"Role Reversal: Broken resistance becomes new support. 24,500 ఇప్పుడు support గా act చేస్తుంది!"},{q:"Market strong support వద్ద ఉంది. Most likely action?",opts:["Continue falling","Bounce up","Gap down","None"],ans:1,exp:"Strong support = Buyers step in here. Market typically bounces from support levels."}]
+      },
+      {
+        id:"3.3", title:"RSI, VWAP & EMA Indicators", telugu:"Trader's Toolkit — Essential Indicators",
+        content:`
+<h2>RSI (Relative Strength Index)</h2>
+<table><tr><th>RSI Value</th><th>Signal</th><th>Action</th></tr><tr><td>&gt; 70</td><td>Overbought</td><td>Correction possible — Put consider</td></tr><tr><td>40–60</td><td>Neutral</td><td>Wait for signal</td></tr><tr><td>&lt; 30</td><td>Oversold</td><td>Bounce possible — Call consider</td></tr></table>
+<h2>VWAP (Volume Weighted Average Price)</h2>
+<p>Intraday traders కి most important indicator!</p>
+<pre>Price > VWAP: Buyers control → Bullish bias
+Price < VWAP: Sellers control → Bearish bias
+
+VWAP Cross UP  → Buy signal (Call buy)
+VWAP Cross DOWN → Sell signal (Put buy)</pre>
+<div class="callout tip">💡 Scalping Tip: VWAP near price + RSI 30–40 = High probability long entry!</div>
+<h2>EMA (Exponential Moving Average)</h2>
+<table><tr><th>EMA</th><th>Use</th></tr><tr><td>9 EMA</td><td>Short term trend (fast)</td></tr><tr><td>20 EMA</td><td>Medium term</td></tr><tr><td>50 EMA</td><td>Long term</td></tr></table>
+<pre>Golden Cross: 9 EMA crosses ABOVE 20 EMA → Bullish 🟢
+Death Cross:  9 EMA crosses BELOW 20 EMA → Bearish 🔴</pre>
+<h2>Bollinger Bands</h2>
+<ul><li>Middle = 20 EMA</li><li>Upper Band = Overbought zone</li><li>Lower Band = Oversold zone</li><li><strong>Band Squeeze</strong> = Big move incoming! ⚡</li></ul>`,
+        keyPoints:["RSI > 70 = Overbought, < 30 = Oversold","VWAP = Intraday bias indicator","9 EMA cross 20 EMA = Trade signal","BB Squeeze = Breakout coming","Combine indicators for confirmation"],
+        quiz:[{q:"Price VWAP కంటే పైన, RSI 65. Bias?",opts:["Bearish","Bullish","Neutral","Unknown"],ans:1,exp:"Price > VWAP = Buyers control (bullish). RSI 65 = Strong not overbought. Both → Bullish!"},{q:"9 EMA crosses below 20 EMA. Signal?",opts:["Golden Cross — buy","Death Cross — bearish signal","No signal","Neutral"],ans:1,exp:"9 EMA below 20 EMA = Death Cross = Bearish signal. Short positions consider చేయండి."}]
+      }
+    ]
+  },
+  {
+    id:4, emoji:"🎯", title:"Trading Strategies", telugu:"Basic నుండి Advanced వరకు",
+    color:"#145A32",
+    topics:[
+      {
+        id:"4.1", title:"Long Call & Long Put", telugu:"Basic Directional Buying Strategies",
+        content:`
+<h2>Long Call 📈</h2>
+<pre>Setup: Market strongly bullish
+Buy: ATM or slightly OTM Call
+
+Max Profit: Unlimited 🚀
+Max Loss: Premium paid only
+Break-even: Strike + Premium
+
+Example:
+Buy 24,000 CE @ ₹200 | Lot: 25 | Cost: ₹5,000
+
+If Nifty = 24,500:
+Profit = (24,500 - 24,000 - 200) × 25 = ₹7,500 🎉
+
+If Nifty = 23,800:
+Loss = ₹200 × 25 = ₹5,000 (full premium) 💀</pre>
+<hr>
+<h2>Long Put 📉</h2>
+<pre>Setup: Market strongly bearish
+Buy: ATM or slightly OTM Put
+
+Max Profit: High (market goes to 0)
+Max Loss: Premium paid only
+Break-even: Strike - Premium
+
+Example:
+Buy 24,000 PE @ ₹180
+
+If Nifty = 23,500:
+Profit = (24,000 - 23,500 - 180) × 25 = ₹8,000 🎉</pre>
+<div class="callout warn">⚠️ Buying strategies కి fast move కావాలి. Market flat ఉంటే theta destroys premium!</div>`,
+        keyPoints:["Long Call = Bullish, unlimited profit potential","Long Put = Bearish, high profit potential","Max loss = Premium paid only","Need momentum — theta hurts flat trades","ATM for best risk/reward balance"],
+        quiz:[{q:"24,500 CE @ ₹150 కొన్నారు (lot 25). Breakeven?",opts:["24,500","24,650","24,350","24,150"],ans:1,exp:"Call Breakeven = Strike + Premium = 24,500 + 150 = 24,650."},{q:"Long Call trade. Market sideways గా flat ఉంది. ఏం జరుగుతుంది?",opts:["Profit","Loss (theta decay)","No change","Depends on volume"],ans:1,exp:"Market flat = Theta decay రోజూ premium తింటుంది. Buyers కి flat market = slow loss!"}]
+      },
+      {
+        id:"4.2", title:"Bull Call & Bear Put Spread", telugu:"Risk తగ్గించి Trade చేయడం",
+        content:`
+<h2>Bull Call Spread 📈 (Beginners Favorite!)</h2>
+<pre>Setup: Moderately bullish
+Action: Buy lower strike Call + Sell higher strike Call
+
+Nifty: 24,000
+Buy  24,000 CE @ ₹200
+Sell 24,200 CE @ ₹100
+Net Cost = ₹100 per unit = ₹2,500 (lot 25)
+
+Max Profit = (24,200-24,000-100) × 25 = ₹2,500
+Max Loss   = ₹100 × 25 = ₹2,500
+Break-even = 24,100</pre>
+<hr>
+<h2>Bear Put Spread 📉</h2>
+<pre>Setup: Moderately bearish
+
+Buy  24,000 PE @ ₹200
+Sell 23,800 PE @ ₹100
+Net Cost = ₹100
+
+Max Profit = ₹2,500 (lot 25)
+Max Loss   = ₹2,500</pre>
+<h2>Comparison:</h2>
+<table><tr><th>Strategy</th><th>Max Profit</th><th>Max Loss</th><th>Best When</th></tr><tr><td>Long Call</td><td>Unlimited</td><td>Premium</td><td>Very bullish</td></tr><tr><td>Bull Call Spread</td><td>Limited</td><td>Reduced ✅</td><td>Moderately bullish</td></tr><tr><td>Long Put</td><td>High</td><td>Premium</td><td>Very bearish</td></tr><tr><td>Bear Put Spread</td><td>Limited</td><td>Reduced ✅</td><td>Moderately bearish</td></tr></table>
+<div class="callout tip">💡 Beginners కి Spreads ideal — lower cost + defined risk on both sides!</div>`,
+        keyPoints:["Spread = Buy one + Sell another","Significantly reduces cost","Both profit and loss are limited","Perfect for beginners","Works in moderate directional moves"],
+        quiz:[{q:"Bull Call Spread: Buy 24,000 CE ₹200, Sell 24,300 CE ₹80. Net cost?",opts:["₹200","₹120","₹80","₹280"],ans:1,exp:"Net cost = Buy - Sell = ₹200 - ₹80 = ₹120 per unit."},{q:"Bull Call Spread లో max profit ఎప్పుడు వస్తుంది?",opts:["Market below buy strike","Market between both strikes","Market above sell strike","Market flat"],ans:2,exp:"Market sell strike కంటే పైకి వెళ్ళినప్పుడు max profit. రెండు legs లో full profit!"}]
+      },
+      {
+        id:"4.3", title:"Straddle, Strangle & Iron Condor", telugu:"Non-Directional Advanced Strategies",
+        content:`
+<h2>Long Straddle 🎯 (Event Trading)</h2>
+<pre>Direction తెలియదు — Big move expect!
+Buy ATM Call + Buy ATM Put (same strike)
+
+Budget day example:
+Buy 24,000 CE @ ₹250
+Buy 24,000 PE @ ₹230
+Total cost: ₹480 per unit = ₹12,000 (lot 25)
+
+Profit if Nifty moves > 480 points either way!
+Break-even UP: 24,480 | DOWN: 23,520</pre>
+<hr>
+<h2>Long Strangle (Cheaper) 📐</h2>
+<pre>Buy OTM Call + Buy OTM Put (different strikes)
+Buy 24,300 CE @ ₹120 + Buy 23,700 PE @ ₹100
+Total: ₹220 — cheaper but needs bigger move!</pre>
+<hr>
+<h2>Iron Condor 🦅 (Pro Sellers)</h2>
+<pre>Market sideways రాబోతుందని confident:
+
+Sell 24,300 CE @ ₹80  ← Collect
+Buy  24,500 CE @ ₹30  ← Hedge
+Sell 23,700 PE @ ₹70  ← Collect
+Buy  23,500 PE @ ₹25  ← Hedge
+
+Net Credit = (80+70) - (30+25) = ₹95
+Max Profit: ₹95 (Nifty stays 23,700–24,300)
+Max Loss: ₹105 (capped!) ✅</pre>
+<div class="callout tip">💡 Iron Condor = Best defined-risk selling strategy for beginners who want to sell!</div>`,
+        keyPoints:["Straddle = Buy Call+Put same strike = Event trade","Strangle = OTM Call+Put = Cheaper event trade","Iron Condor = Range-bound profit","Iron Condor = Defined risk both sides","Straddle needs big move to profit"],
+        quiz:[{q:"Budget రేపు. Direction తెలియదు కానీ big move confident. Best?",opts:["Call buy only","Put buy only","Long Straddle","Iron Condor"],ans:2,exp:"Direction unknown + big move = Long Straddle! Both directions profit possible."},{q:"Iron Condor కి best market condition?",opts:["Strong uptrend","Strong downtrend","Volatile choppy","Sideways range-bound ✅"],ans:3,exp:"Iron Condor profits when market stays in a range. Sideways market = max profit!"}]
+      }
+    ]
+  },
+  {
+    id:5, emoji:"🛡️", title:"Risk Management", telugu:"ఇక్కడే Winners మరియు Losers తేడా పడతారు",
+    color:"#922B21",
+    topics:[
+      {
+        id:"5.1", title:"The 2% Rule & Position Sizing", telugu:"Capital Protection — అతి ముఖ్యమైన Rule",
+        content:`
+<h2>The 2% Rule</h2>
+<div class="callout danger">⚠️ Statistics: 90% traders lose money. కారణం bad trades కాదు — bad risk management!</div>
+<pre>Capital: ₹1,00,000
+2% Rule: Max loss per trade = ₹2,000
+
+If Nifty CE premium ₹200 (lot 25 = ₹5,000):
+Full lot loss = ₹5,000 (5% — too much!)
+Solution: SL at ₹120 → loss = ₹80 × 25 = ₹2,000 ✅</pre>
+<h2>Position Sizing Table:</h2>
+<table><tr><th>Capital</th><th>2% Risk</th><th>Daily Limit (5%)</th></tr><tr><td>₹50,000</td><td>₹1,000</td><td>₹2,500</td></tr><tr><td>₹1,00,000</td><td>₹2,000</td><td>₹5,000</td></tr><tr><td>₹5,00,000</td><td>₹10,000</td><td>₹25,000</td></tr></table>
+<h2>Stop Loss Rules:</h2>
+<ul><li><strong>Option Buyers:</strong> Premium 30–50% తగ్గిందే = Exit</li><li><strong>Option Sellers:</strong> Premium 80–100% పెరిగిందే = Emergency exit!</li></ul>
+<h2>Risk:Reward Ratio (Minimum 1:2)</h2>
+<pre>Risk ₹1,000 → Target ₹2,000
+
+Even with 40% win rate:
+4 wins × ₹2,000 = ₹8,000
+6 losses × ₹1,000 = ₹6,000
+Net: +₹2,000 profit! ✅</pre>`,
+        keyPoints:["Never risk > 2% per trade","Always set SL before entering","Buyers: SL at 30-50% premium loss","Minimum R:R = 1:2","Daily loss limit = 5% of capital"],
+        quiz:[{q:"₹2,00,000 capital. 2% rule తో max risk per trade?",opts:["₹2,000","₹4,000","₹20,000","₹10,000"],ans:1,exp:"2% × ₹2,00,000 = ₹4,000 max risk per trade."},{q:"R:R 1:2. ₹500 risk చేస్తే target ఎంత?",opts:["₹500","₹750","₹1,000","₹250"],ans:2,exp:"R:R 1:2 = Risk ₹500 → Target ₹1,000. అంటే minimum 2x return target."}]
+      },
+      {
+        id:"5.2", title:"Trading Psychology", telugu:"Fear మరియు Greed Control చేయడం",
+        content:`
+<h2>3 Enemies of Every Trader:</h2>
+<h3>1. Fear (భయం) 😰</h3>
+<ul><li>Good setup వచ్చినా trade తీసుకోలేకపోవడం</li><li>Profit లో too early exit</li><li><strong>Solution:</strong> Checklist based trading — rules follow చేయండి, emotion కాదు</li></ul>
+<h3>2. Greed (లోభం) 🤑</h3>
+<ul><li>Target hit అయినా greed తో hold — reversal లో loss</li><li>One good trade తర్వాత size increase</li><li><strong>Solution:</strong> Pre-defined targets. Hit అయిన immediately exit.</li></ul>
+<h3>3. Revenge Trading 🤬</h3>
+<ul><li>Loss తర్వాత recover చేయాలని random trades</li><li>Emotional state లో worst decisions</li><li><strong>Solution:</strong> Daily loss limit hit అయిన — immediately STOP. Walk away!</li></ul>
+<div class="callout tip">💡 Pro Trader Mindset: Process follow చేయడమే target. Profit/Loss ఒక single trade result మాత్రమే.</div>
+<h2>Trading Journal — Success Secret:</h2>
+<ul><li>Entry time, price, strike, direction</li><li>Why trade తీసుకున్నారు — exact reason</li><li>Exit time, price, P&L</li><li>What went right / wrong</li><li>Emotion at time of trade</li></ul>
+<div class="callout info">📌 Month end journal review = Your own trading coach! Patterns కనిపిస్తాయి.</div>`,
+        keyPoints:["Fear = Paralysis and early exits","Greed = Holding too long, size mistakes","Revenge = Random trades after loss","Solution = Rules-based checklist trading","Journal = Self-improvement tool"],
+        quiz:[{q:"Loss తర్వాత immediately 'recover' చేయాలని trade తీసుకున్నారు. ఇది?",opts:["Smart trading","Revenge trading — dangerous!","Normal","Position sizing"],ans:1,exp:"Revenge trading = Emotional state లో worst decisions. Daily limit hit అయిన stop చేయండి!"},{q:"Target hit అయింది, కానీ market still going up. ఏం చేయాలి?",opts:["Hold — more profit","Exit as planned — discipline!","Add more","Wait"],ans:1,exp:"Pre-defined target hit = Exit. Greed తో hold చేస్తే reversal లో profit పోతుంది. Discipline!"}]
+      }
+    ]
+  },
+  {
+    id:6, emoji:"⚡", title:"Scalping & Live Trading", telugu:"Pro Scalper అవ్వడానికి Complete Guide",
+    color:"#0e7490",
+    topics:[
+      {
+        id:"6.1", title:"Scalping Strategies", telugu:"Minutes లో Profit — Complete Playbook",
+        content:`
+<h2>VWAP + EMA Scalp</h2>
+<pre>Long Entry (Call Buy):
+✅ Price > VWAP
+✅ 9 EMA > 20 EMA (golden cross)
+✅ RSI 45–60 (not overbought)
+✅ Green candle with volume
+→ Enter ATM Call
+→ Target: 20–30% premium gain
+→ SL: 15% premium loss
+
+Short Entry (Put Buy):
+✅ Price < VWAP
+✅ 9 EMA < 20 EMA
+✅ RSI 40–55
+✅ Red candle with volume
+→ Enter ATM Put</pre>
+<h2>Opening Range Breakout (ORB)</h2>
+<pre>9:15–9:30 AM → First 15 min High/Low note
+9:30 AM breakout:
+Price breaks HIGH → ATM Call buy
+Price breaks LOW  → ATM Put buy
+Confirm on 5-min candle close!</pre>
+<h2>Expiry Day Time Windows:</h2>
+<table><tr><th>Time</th><th>Action</th></tr><tr><td>9:15–11:00 AM</td><td>Direction establish — Best entry window ✅</td></tr><tr><td>11:00–12:30 PM</td><td>Continue with trend</td></tr><tr><td>12:30–2:00 PM</td><td>Flat + theta decay — AVOID buying ❌</td></tr><tr><td>2:00–3:15 PM</td><td>Final push — scalp fast ✅</td></tr><tr><td>3:15–3:30 PM</td><td>EXIT ALL POSITIONS! ⚠️</td></tr></table>
+<h2>Scalper Rules:</h2>
+<ul><li>9:00 AM కి news/events check చేయండి</li><li>Signal confirm అయిన తర్వాతే enter</li><li>Target: 20–30% quick — greedy కాకండి</li><li>SL mandatory — no SL = no trade</li><li><strong>3 losses = Stop for the day. Seriously!</strong></li></ul>`,
+        keyPoints:["VWAP + EMA = High probability setups","ORB = 9:15-9:30 range breakout","Expiry day best: 9:15-11 AM, 2-3:15 PM","Target 20-30% quick, not greedy","3 losses = Stop trading for the day"],
+        quiz:[{q:"Expiry day 1:30 PM. Market flat. ATM CE కొంటారా?",opts:["అవును, cheap","కాదు — theta decay fast, buyers avoid","అవును, expiry లో profit ఎక్కువ","2 lots only"],ans:1,exp:"12:30–2:00 PM expiry day worst time to buy! Theta maximum, market flat. Buyers avoid."},{q:"ORB strategy లో 9:15–9:30 AM ఎందుకు important?",opts:["Market peak time","Opening range establish అవుతుంది — breakout direction చెప్తుంది","Random","Only for sellers"],ans:1,exp:"ORB = Opening 15 minutes High/Low = Day's key levels. Breakout ఆ range నుండి వస్తే strong signal!"}]
+      },
+      {
+        id:"6.2", title:"Paper Trading & Backtesting", telugu:"Real Money పెట్టే ముందు Practice!",
+        content:`
+<h2>Paper Trading Tools:</h2>
+<table><tr><th>Tool</th><th>Features</th><th>Cost</th></tr><tr><td>Sensibull</td><td>Virtual portfolio, strategy builder</td><td>Free basic</td></tr><tr><td>Neostox</td><td>Full market simulator</td><td>Free</td></tr><tr><td>TradingView</td><td>Paper trading with real charts</td><td>Free/Paid</td></tr><tr><td>Opstra</td><td>Options analytics + testing</td><td>Free basic</td></tr></table>
+<h2>How to Paper Trade Effectively:</h2>
+<ul><li>Real market hours లోనే (9:15–3:30)</li><li>Real capital amount set చేయండి (e.g., ₹1,00,000 virtual)</li><li>Same rules — SL, position size, risk management</li><li>Journal maintain చేయండి</li></ul>
+<div class="callout warn">⚠️ Paper trading profit = Real trading profit కాదు. Emotions అతిపెద్ద difference!</div>
+<h2>Backtesting Key Metrics:</h2>
+<table><tr><th>Metric</th><th>Good Benchmark</th></tr><tr><td>Win Rate</td><td>> 40% (with good R:R)</td></tr><tr><td>Risk:Reward</td><td>> 1.5:1</td></tr><tr><td>Max Drawdown</td><td>< 20% of capital</td></tr><tr><td>Profit Factor</td><td>> 1.5</td></tr></table>
+<h2>Live Trading Progression:</h2>
+<pre>Paper Trading (30 days)
+    ↓
+1 Lot Real (1 month — prove strategy)
+    ↓
+Scale Up slowly
+    ↓
+Advanced strategies</pre>`,
+        keyPoints:["Minimum 30 days paper trading","Same rules as real trading","Journal every trade","Backtest before going live","1 lot first — prove strategy works"],
+        quiz:[{q:"Paper trading లో profit వస్తుంది. Real trading కి ready?",opts:["అవును — directly start","కాదు — emotions అసలు test కాలేదు paper లో","Depends","Maybe"],ans:1,exp:"Paper trading లో emotion test కాదు. Real money పెట్టినప్పుడే fear/greed అసలు challenge!"},{q:"Backtest win rate 35%, R:R 1:3. Profitable strategy?",opts:["కాదు — 35% too low","అవును — R:R 1:3 తో 35% win rate profitable!","Depends","Break even only"],ans:1,exp:"35% wins × ₹3 = ₹1.05. 65% losses × ₹1 = ₹0.65. Net profit positive! Good R:R compensates low win rate."}]
+      }
+    ]
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let progress = JSON.parse(localStorage.getItem('op_progress') || '{}');
+let quizScores = JSON.parse(localStorage.getItem('op_quiz') || '{}');
+let currentPhase = null, currentTopic = null;
+let currentTab = 'learn';
+let quizState = { answers:{}, submitted:false, currentQ:0 };
+let sidebarOpen = true;
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  buildSidebar();
+  buildDashboard();
+  showCalc('pnl');
+  updateProgress();
+}
+
+function saveProgress() {
+  localStorage.setItem('op_progress', JSON.stringify(progress));
+  localStorage.setItem('op_quiz', JSON.stringify(quizScores));
+}
+
+// ============================================================
+// SIDEBAR
+// ============================================================
+function buildSidebar() {
+  const el = document.getElementById('phase-list');
+  el.innerHTML = PHASES.map(p => `
+    <div class="phase-block">
+      <button class="phase-btn" onclick="togglePhase(${p.id})">
+        <span class="ph-emoji">${p.emoji}</span>
+        <span class="ph-info">
+          <span class="ph-title">Phase ${p.id}: ${p.title}</span>
+          <span class="ph-prog" id="ph-prog-${p.id}">${getPhaseProgress(p)}</span>
+        </span>
+        <span class="ph-arrow" id="ph-arr-${p.id}">▶</span>
+      </button>
+      <div class="topic-list" id="tl-${p.id}">
+        ${p.topics.map(t => `
+          <button class="topic-btn ${progress[t.id]?'done':''}" id="tb-${t.id}" onclick="loadTopic(${p.id},'${t.id}')">
+            <span class="t-status">${progress[t.id]?'✅':'○'}</span>
+            <span class="t-name">${t.id} ${t.title}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function getPhaseProgress(p) {
+  const done = p.topics.filter(t=>progress[t.id]).length;
+  return `${done}/${p.topics.length} topics`;
+}
+
+function togglePhase(id) {
+  const tl = document.getElementById(`tl-${id}`);
+  const arr = document.getElementById(`ph-arr-${id}`);
+  const open = tl.classList.contains('open');
+  tl.classList.toggle('open', !open);
+  arr.textContent = open ? '▶' : '▼';
+}
+
+function toggleSidebar() {
+  sidebarOpen = !sidebarOpen;
+  document.getElementById('sidebar').classList.toggle('closed', !sidebarOpen);
+}
+
+// ============================================================
+// PAGES
+// ============================================================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(`page-${name}`).classList.add('active');
+  document.querySelectorAll('.nav-pill').forEach(b=>b.classList.remove('active'));
+  if(name==='dashboard') { document.querySelectorAll('.nav-pill')[0].classList.add('active'); buildDashboard(); }
+  if(name==='calculators') { document.querySelectorAll('.nav-pill')[1].classList.add('active'); }
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function buildDashboard() {
+  updateProgress();
+  const { done, total, pct } = getTotalProgress();
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-quiz').textContent = Object.keys(quizScores).length;
+  document.getElementById('stat-perfect').textContent = Object.values(quizScores).filter(s=>s.score===s.total).length;
+  document.getElementById('stat-remain').textContent = total - done;
+
+  // Continue
+  const next = getNextTopic();
+  if(next) {
+    document.getElementById('continue-title').textContent = `${next.topic.id} — ${next.topic.title}`;
+    document.getElementById('continue-sub').textContent = next.topic.telugu;
+    document.getElementById('continue-btn').onclick = () => loadTopic(next.phase.id, next.topic.id);
+  }
+
+  // Phase cards
+  document.getElementById('phases-grid').innerHTML = PHASES.map(p => {
+    const d = p.topics.filter(t=>progress[t.id]).length;
+    const pct = Math.round(d/p.topics.length*100);
+    return `
+      <div class="phase-card" onclick="loadTopic(${p.id},'${p.topics[0].id}')">
+        <div class="pc-top">
+          <span class="pc-emoji">${p.emoji}</span>
+          <div>
+            <div class="pc-name">Phase ${p.id}: ${p.title}</div>
+            <div class="pc-sub">${p.telugu}</div>
+          </div>
+        </div>
+        <div class="pc-bar"><div class="pc-fill" style="width:${pct}%;background:${p.color}"></div></div>
+        <div class="pc-stats">${d}/${p.topics.length} topics • ${pct}%</div>
+      </div>`;
+  }).join('');
+}
+
+function getTotalProgress() {
+  const total = PHASES.reduce((s,p)=>s+p.topics.length,0);
+  const done = PHASES.reduce((s,p)=>s+p.topics.filter(t=>progress[t.id]).length,0);
+  return { done, total, pct: Math.round(done/total*100) };
+}
+
+function getNextTopic() {
+  for(const p of PHASES) for(const t of p.topics) if(!progress[t.id]) return {phase:p,topic:t};
+  return null;
+}
+
+function updateProgress() {
+  const { done, total, pct } = getTotalProgress();
+  document.getElementById('prog-text').textContent = `${pct}% Complete`;
+  document.getElementById('prog-fill').style.width = pct+'%';
+  const circ = document.getElementById('hero-circle');
+  if(circ) { const v = pct/100*264; circ.setAttribute('stroke-dasharray',`${v} 264`); }
+  const hp = document.getElementById('hero-pct');
+  if(hp) hp.textContent = pct+'%';
+  const hc = document.getElementById('hero-count');
+  if(hc) hc.textContent = `${done}/${total} Topics`;
+  // Sidebar
+  PHASES.forEach(p => {
+    const el = document.getElementById(`ph-prog-${p.id}`);
+    if(el) el.textContent = getPhaseProgress(p);
+  });
+}
+
+// ============================================================
+// TOPIC VIEW
+// ============================================================
+function loadTopic(phaseId, topicId) {
+  currentPhase = PHASES.find(p=>p.id===phaseId);
+  currentTopic = currentPhase.topics.find(t=>t.id===topicId);
+  quizState = { answers:{}, submitted:false, currentQ:0 };
+  currentTab = 'learn';
+
+  showPage('topic');
+  document.querySelectorAll('.nav-pill').forEach(b=>b.classList.remove('active'));
+
+  // Header
+  document.getElementById('topic-header').style.background = `linear-gradient(135deg, ${currentPhase.color}, ${currentPhase.color}cc)`;
+  document.getElementById('topic-phase-label').textContent = `${currentPhase.emoji} Phase ${currentPhase.id}: ${currentPhase.title}`;
+  document.getElementById('topic-title').textContent = `${currentTopic.id} — ${currentTopic.title}`;
+  document.getElementById('topic-telugu').textContent = currentTopic.telugu;
+
+  const badges = document.getElementById('topic-badges');
+  badges.innerHTML = progress[currentTopic.id] ? '<span class="badge green">✅ Completed</span>' : '';
+  if(quizScores[currentTopic.id]) badges.innerHTML += `<span class="badge">Quiz: ${quizScores[currentTopic.id].score}/${quizScores[currentTopic.id].total}</span>`;
+
+  // Sidebar active
+  document.querySelectorAll('.topic-btn').forEach(b=>b.classList.remove('active'));
+  const tb = document.getElementById(`tb-${topicId}`);
+  if(tb) tb.classList.add('active');
+
+  renderLearn();
+  renderQuiz();
+  switchTab('learn');
+}
+
+function renderLearn() {
+  const kp = currentTopic.keyPoints.map(k=>`<li>${k}</li>`).join('');
+  const isDone = progress[currentTopic.id];
+
+  document.getElementById('learn-panel').innerHTML = `
+    <div class="content-area">${currentTopic.content}</div>
+    <div class="key-points">
+      <h3>🔑 Key Points — ముఖ్యమైన విషయాలు</h3>
+      <ul>${kp}</ul>
+    </div>
+    <div class="action-row">
+      ${!isDone ? `<button class="btn btn-success" onclick="markDone()">✅ Mark as Complete</button>` : '<span class="btn btn-outline">✅ Completed!</span>'}
+      ${currentTopic.quiz ? `<button class="btn btn-orange" onclick="switchTab('quiz')">❓ Take Quiz</button>` : ''}
+      <button class="btn btn-primary" onclick="goNext()">Next Topic →</button>
+    </div>`;
+}
+
+function renderQuiz() {
+  if(!currentTopic.quiz) { document.getElementById('quiz-panel').innerHTML=''; return; }
+  document.getElementById('quiz-panel').innerHTML = `<div class="quiz-wrap" id="quiz-inner"></div>`;
+  renderQuizInner();
+}
+
+function renderQuizInner() {
+  const q = currentTopic.quiz;
+  const qs = quizState;
+  const inner = document.getElementById('quiz-inner');
+  if(!inner) return;
+
+  if(!qs.submitted) {
+    const cq = q[qs.currentQ];
+    const dots = q.map((_,i)=>`<div class="q-dot ${i<qs.currentQ?'done':i===qs.currentQ?'active':''}"></div>`).join('');
+    const opts = cq.opts.map((o,i)=>`
+      <button class="q-opt ${qs.answers[qs.currentQ]===i?'selected':''}" onclick="selectAnswer(${i})">
+        <span class="opt-letter">${String.fromCharCode(65+i)}</span>${o}
+      </button>`).join('');
+    const hasAns = qs.answers[qs.currentQ]!==undefined;
+    const isLast = qs.currentQ===q.length-1;
+    inner.innerHTML = `
+      <h2>Quiz — ${currentTopic.title}</h2>
+      <p class="q-intro">🎯 ${q.length} questions — all the best!</p>
+      <div class="q-progress">${dots}</div>
+      <div class="q-num">Question ${qs.currentQ+1} of ${q.length}</div>
+      <div class="q-text">${cq.q}</div>
+      <div class="q-options">${opts}</div>
+      <div class="q-nav">
+        ${qs.currentQ>0?`<button class="q-nav-btn q-nav-prev" onclick="quizNav(-1)">← Previous</button>`:'<span></span>'}
+        ${isLast
+          ? `<button class="q-nav-btn q-nav-submit" onclick="submitQuiz()" ${Object.keys(qs.answers).length<q.length?'disabled':''}>Submit ✓</button>`
+          : `<button class="q-nav-btn q-nav-next" onclick="quizNav(1)" ${!hasAns?'disabled':''}>Next →</button>`}
+      </div>`;
+  } else {
+    const score = q.filter((_,i)=>qs.answers[i]===q[i].ans).length;
+    const cls = score===q.length?'perfect':score>=q.length*0.5?'good':'retry';
+    const emoji = score===q.length?'🏆':score>=q.length*0.5?'👍':'📚';
+    const msg = score===q.length?'Perfect! అన్నీ correct!':score>=q.length*0.5?'Good job! కొంచెం review చేయండి.':'Topic మళ్ళీ read చేయండి!';
+    const items = q.map((qu,i)=>{
+      const correct = qs.answers[i]===qu.ans;
+      return `<div class="result-item ${correct?'correct':'wrong'}">
+        <div class="ri-q">${correct?'✅':'❌'} Q${i+1}: ${qu.q}</div>
+        <div class="ri-ans">మీరు: ${qu.opts[qs.answers[i]]||'Not answered'}</div>
+        ${!correct?`<div class="ri-correct">✅ Correct: ${qu.opts[qu.ans]}</div>`:''}
+        <div class="ri-exp">💡 ${qu.exp}</div>
+      </div>`;}).join('');
+    inner.innerHTML = `
+      <h2>Quiz Results</h2>
+      <div class="result-box ${cls}">
+        <div class="result-emoji">${emoji}</div>
+        <div class="result-score">${score}/${q.length}</div>
+        <div class="result-msg">${msg}</div>
+      </div>
+      <div class="result-items">${items}</div>
+      <div class="action-row">
+        <button class="btn btn-outline" onclick="resetQuiz()">🔄 Retry</button>
+        <button class="btn btn-primary" onclick="goNext()">Next Topic →</button>
+      </div>`;
+  }
+}
+
+function selectAnswer(i) {
+  if(quizState.submitted) return;
+  quizState.answers[quizState.currentQ] = i;
+  renderQuizInner();
+}
+function quizNav(dir) { quizState.currentQ += dir; renderQuizInner(); }
+function resetQuiz() { quizState = {answers:{},submitted:false,currentQ:0}; renderQuizInner(); }
+function submitQuiz() {
+  quizState.submitted = true;
+  const q = currentTopic.quiz;
+  const score = q.filter((_,i)=>quizState.answers[i]===q[i].ans).length;
+  quizScores[currentTopic.id] = {score, total:q.length};
+  saveProgress();
+  renderQuizInner();
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('learn-panel').style.display = tab==='learn'?'block':'none';
+  document.getElementById('quiz-panel').style.display = tab==='quiz'?'block':'none';
+  document.getElementById('tab-learn').classList.toggle('active', tab==='learn');
+  document.getElementById('tab-quiz').classList.toggle('active', tab==='quiz');
+}
+
+function markDone() {
+  progress[currentTopic.id] = true;
+  saveProgress();
+  buildSidebar();
+  updateProgress();
+  renderLearn();
+  const tb = document.getElementById(`tb-${currentTopic.id}`);
+  if(tb) { tb.classList.add('done'); tb.querySelector('.t-status').textContent='✅'; }
+  document.getElementById('topic-badges').innerHTML = '<span class="badge green">✅ Completed</span>';
+}
+
+function goNext() {
+  const pi = PHASES.findIndex(p=>p.id===currentPhase.id);
+  const ti = currentPhase.topics.findIndex(t=>t.id===currentTopic.id);
+  if(ti<currentPhase.topics.length-1) loadTopic(currentPhase.id, currentPhase.topics[ti+1].id);
+  else if(pi<PHASES.length-1) { const np=PHASES[pi+1]; loadTopic(np.id, np.topics[0].id); }
+  else showPage('dashboard');
+}
+
+// ============================================================
+// CALCULATORS
+// ============================================================
+function showCalc(name) {
+  document.querySelectorAll('.calc-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.calc-tab')[['pnl','delta','spread'].indexOf(name)].classList.add('active');
+  const el = document.getElementById('calc-area');
+  if(name==='pnl') el.innerHTML = pnlCalcHTML();
+  if(name==='delta') el.innerHTML = deltaCalcHTML();
+  if(name==='spread') el.innerHTML = spreadCalcHTML();
+}
+
+function pnlCalcHTML() {
+  return `<div class="calc-card">
+    <h3>💰 P&L Calculator</h3>
+    <p class="calc-sub">Option trade profit/loss calculate చేయండి</p>
+    <div class="inputs-grid">
+      <div class="inp-group"><label>Option Type</label><select id="pc-type" onchange="calcPnl()"><option value="call">Call (CE) 📈</option><option value="put">Put (PE) 📉</option></select></div>
+      <div class="inp-group"><label>Strike Price</label><input type="number" id="pc-strike" value="24000" oninput="calcPnl()"></div>
+      <div class="inp-group"><label>Buy Premium (₹)</label><input type="number" id="pc-buy" value="200" oninput="calcPnl()"></div>
+      <div class="inp-group"><label>Exit Premium (₹)</label><input type="number" id="pc-exit" value="320" oninput="calcPnl()"></div>
+      <div class="inp-group"><label>Lot Size</label><input type="number" id="pc-lot" value="25" oninput="calcPnl()"></div>
+    </div>
+    <div class="result-grid" id="pnl-result"></div>
+  </div>`;
+}
+
+function calcPnl() {
+  const type = document.getElementById('pc-type')?.value||'call';
+  const strike = +document.getElementById('pc-strike')?.value||24000;
+  const buy = +document.getElementById('pc-buy')?.value||200;
+  const exit = +document.getElementById('pc-exit')?.value||320;
+  const lot = +document.getElementById('pc-lot')?.value||25;
+  const pnl = (exit-buy)*lot;
+  const pct = ((exit-buy)/buy*100).toFixed(1);
+  const be = type==='call'?strike+buy:strike-buy;
+  const el = document.getElementById('pnl-result');
+  if(!el) return;
+  el.innerHTML = `
+    <div class="result-row"><span>Total Investment:</span><strong>₹${(buy*lot).toLocaleString()}</strong></div>
+    <div class="result-row"><span>P&L per unit:</span><strong class="${pnl>=0?'profit-num':'loss-num'}">₹${(exit-buy).toFixed(0)}</strong></div>
+    <div class="result-row big"><span>Total P&L:</span><strong class="${pnl>=0?'profit-num':'loss-num'}">${pnl>=0?'+':''}₹${pnl.toLocaleString()} (${pct}%)</strong></div>
+    <div class="result-row"><span>Break-even:</span><strong>₹${be.toLocaleString()}</strong></div>
+    <div class="result-row"><span>Status:</span><strong class="${pnl>=0?'profit-num':'loss-num'}">${pnl>=0?'✅ Profit':'❌ Loss'}</strong></div>`;
+}
+
+function deltaCalcHTML() {
+  return `<div class="calc-card">
+    <h3>📐 Delta Calculator</h3>
+    <p class="calc-sub">Market move కి premium ఎంత change అవుతుందో</p>
+    <div class="inputs-grid">
+      <div class="inp-group"><label>Delta (0 to 1)</label><input type="number" id="dc-delta" value="0.5" step="0.1" min="0" max="1" oninput="calcDelta()"></div>
+      <div class="inp-group"><label>Market Move (points)</label><input type="number" id="dc-pts" value="100" oninput="calcDelta()"></div>
+      <div class="inp-group"><label>Current Premium (₹)</label><input type="number" id="dc-prem" value="200" oninput="calcDelta()"></div>
+      <div class="inp-group"><label>Lot Size</label><input type="number" id="dc-lot" value="25" oninput="calcDelta()"></div>
+    </div>
+    <div class="result-grid" id="delta-result"></div>
+    <table style="margin-top:16px"><tr><th>Delta</th><th>Option Type</th><th>ITM Probability</th></tr>
+    <tr><td>0.8–1.0</td><td>Deep ITM</td><td>80–100%</td></tr>
+    <tr><td>~0.5</td><td>ATM ⭐</td><td>~50%</td></tr>
+    <tr><td>0.2–0.3</td><td>OTM</td><td>20–30%</td></tr>
+    <tr><td>0.05–0.1</td><td>Deep OTM</td><td>5–10%</td></tr></table>
+  </div>`;
+}
+
+function calcDelta() {
+  const d = +document.getElementById('dc-delta')?.value||0.5;
+  const pts = +document.getElementById('dc-pts')?.value||100;
+  const prem = +document.getElementById('dc-prem')?.value||200;
+  const lot = +document.getElementById('dc-lot')?.value||25;
+  const change = (d*pts).toFixed(2);
+  const newP = (prem+parseFloat(change)).toFixed(2);
+  const pnl = (parseFloat(change)*lot).toFixed(0);
+  const el = document.getElementById('delta-result');
+  if(!el) return;
+  el.innerHTML = `
+    <div class="result-row"><span>Premium Change per unit:</span><strong class="profit-num">+₹${change}</strong></div>
+    <div class="result-row"><span>New Premium:</span><strong>₹${newP}</strong></div>
+    <div class="result-row big"><span>Total P&L (${lot} lot):</span><strong class="profit-num">+₹${parseInt(pnl).toLocaleString()}</strong></div>`;
+}
+
+function spreadCalcHTML() {
+  return `<div class="calc-card">
+    <h3>📊 Spread Strategy Calculator</h3>
+    <p class="calc-sub">Bull Call / Bear Put Spread P&L</p>
+    <div class="toggle-row">
+      <button class="toggle-btn active" id="sp-bull" onclick="setSpread('bull')">📈 Bull Call Spread</button>
+      <button class="toggle-btn" id="sp-bear" onclick="setSpread('bear')">📉 Bear Put Spread</button>
+    </div>
+    <div class="inputs-grid">
+      <div class="inp-group"><label>Buy Strike</label><input type="number" id="sp-bs" value="24000" oninput="calcSpread()"></div>
+      <div class="inp-group"><label>Buy Premium (₹)</label><input type="number" id="sp-bp" value="200" oninput="calcSpread()"></div>
+      <div class="inp-group"><label>Sell Strike</label><input type="number" id="sp-ss" value="24200" oninput="calcSpread()"></div>
+      <div class="inp-group"><label>Sell Premium (₹)</label><input type="number" id="sp-sp" value="100" oninput="calcSpread()"></div>
+      <div class="inp-group"><label>Lot Size</label><input type="number" id="sp-lot" value="25" oninput="calcSpread()"></div>
+      <div class="inp-group"><label>Expiry Price Scenario</label><input type="number" id="sp-exp" value="24200" oninput="calcSpread()"></div>
+    </div>
+    <div class="result-grid" id="spread-result"></div>
+  </div>`;
+}
+
+let spreadType = 'bull';
+function setSpread(t) {
+  spreadType = t;
+  document.getElementById('sp-bull').classList.toggle('active',t==='bull');
+  document.getElementById('sp-bear').classList.toggle('active',t==='bear');
+  calcSpread();
+}
+
+function calcSpread() {
+  const bs = +document.getElementById('sp-bs')?.value||24000;
+  const bp = +document.getElementById('sp-bp')?.value||200;
+  const ss = +document.getElementById('sp-ss')?.value||24200;
+  const sp = +document.getElementById('sp-sp')?.value||100;
+  const lot = +document.getElementById('sp-lot')?.value||25;
+  const exp = +document.getElementById('sp-exp')?.value||24200;
+  const net = bp-sp;
+  const spread = Math.abs(ss-bs);
+  const maxP = spread-net;
+  let pnl;
+  if(spreadType==='bull') {
+    if(exp>=ss) pnl=maxP;
+    else if(exp>=bs) pnl=(exp-bs)-net;
+    else pnl=-net;
+  } else {
+    if(exp<=ss) pnl=maxP;
+    else if(exp<=bs) pnl=(bs-exp)-net;
+    else pnl=-net;
+  }
+  const be = spreadType==='bull'?bs+net:bs-net;
+  const el = document.getElementById('spread-result');
+  if(!el) return;
+  el.innerHTML = `
+    <div class="result-row"><span>Net Cost per unit:</span><strong>₹${net}</strong></div>
+    <div class="result-row"><span>Total Investment:</span><strong>₹${(net*lot).toLocaleString()}</strong></div>
+    <div class="result-row"><span>Max Profit:</span><strong class="profit-num">₹${(maxP*lot).toLocaleString()}</strong></div>
+    <div class="result-row"><span>Max Loss:</span><strong class="loss-num">₹${(net*lot).toLocaleString()}</strong></div>
+    <div class="result-row"><span>Break-even:</span><strong>₹${be.toLocaleString()}</strong></div>
+    <div class="result-row big"><span>P&L at ₹${exp}:</span><strong class="${pnl>=0?'profit-num':'loss-num'}">${pnl>=0?'+':''}₹${(pnl*lot).toLocaleString()}</strong></div>`;
+}
+
+// Auto-calc on load
+window.onload = () => { init(); setTimeout(()=>{ calcPnl(); calcDelta(); calcSpread(); },100); };
+</script>
+</body>
+</html>
